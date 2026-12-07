@@ -1,0 +1,18 @@
+services:
+  pic-to-data:
+    build: .
+    image: pic-to-data:latest
+    container_name: pic-to-data
+    ports:
+      - "8084:8084"
+    volumes:
+      - pictures-data:/data
+    environment:
+      DATA_DIR: /data
+      PORT: "8084"
+      # Address the phone uses, once a name points at this machine.
+      # PUBLIC_URL: http://localhost:8084
+    restart: unless-stopped
+
+volumes:
+  pictures-data:
